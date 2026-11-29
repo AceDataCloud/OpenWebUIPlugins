@@ -29,6 +29,7 @@ jobs:
           docker pull ghcr.io/open-webui/open-webui:v0.13.5-slim
           docker run --detach --name ace-openwebui --network none \
             -v "$RUNNER_TEMP/ace-openwebui:/proof" -v "$PWD/.ci:/fixture:ro" \
+            -e WEBUI_SECRET_KEY="$(openssl rand -hex 32)" \
             -e WEBUI_AUTH=True -e ENABLE_SIGNUP=True -e DEFAULT_USER_ROLE=user \
             -e ENABLE_PLUGINS=True -e ENABLE_TOOLS=True -e OFFLINE_MODE=True -e HF_HUB_OFFLINE=1 \
             -e ENABLE_OPENAI_API=False -e ENABLE_OLLAMA_API=False -e ENABLE_PIP_INSTALL_FRONTMATTER_REQUIREMENTS=False \
