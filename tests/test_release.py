@@ -46,6 +46,21 @@ class ReleaseTests(unittest.TestCase):
             self.assertIn("readme/services/suno.md", archive.namelist())
             self.assertIn("_assets/tutorial/get-api-key-en.png", archive.namelist())
 
+    def test_priority_tool_archives_have_distinct_product_artwork(self):
+        assets = module.build_assets("b" * 40)
+        manifest = json.loads(assets["manifest.json"])
+        self.assertEqual(manifest["versions"]["tool_overrides"], {"gpt_image": "0.1.2"})
+        entries = {entry["service_id"]: entry for entry in manifest["entries"] if "product_artwork" in entry}
+        self.assertEqual(set(entries), {"acemusic", "suno", "gpt_image"})
+        self.assertEqual(len({entry["product_artwork"]["sha256"] for entry in entries.values()}), 3)
+        for entry in entries.values():
+            art = entry["product_artwork"]
+            data = (ROOT / art["source_path"]).read_bytes()
+            self.assertTrue(data.startswith(b"\x89PNG\r\n\x1a\n"))
+            self.assertEqual(module.digest(data), art["sha256"])
+            with zipfile.ZipFile(io.BytesIO(assets[entry["zip_asset"]["name"]])) as archive:
+                self.assertEqual(archive.read(art["zip_member"]), data)
+
     def test_rejects_unpinned_source_or_unsafe_tag(self):
         with self.assertRaises(ValueError):
             module.build_assets("main")

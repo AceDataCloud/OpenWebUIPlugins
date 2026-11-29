@@ -89,6 +89,13 @@ def build_assets(source_commit: str, tag: str = DEFAULT_TAG) -> dict[str, bytes]
                 "These are first-party GitHub download assets, not a published Open WebUI Community post.\n"
             ).encode(),
         }
+        art_path = ROOT / "_assets" / "community" / f"{path.stem}.png"
+        artwork = None
+        if kind == "tool" and art_path.is_file():
+            art = art_path.read_bytes()
+            entry_files["product-artwork.png"] = art
+            artwork = {"source_path": art_path.relative_to(ROOT).as_posix(),
+                       "zip_member": "product-artwork.png", "sha256": digest(art)}
         assets[path.name] = source
         assets[import_name] = import_data
         assets[archive_name] = zip_bytes(entry_files)
@@ -106,6 +113,8 @@ def build_assets(source_commit: str, tag: str = DEFAULT_TAG) -> dict[str, bytes]
             "default_access_grants": [], "contains_credentials": False,
             "auto_enabled": False, "official_community_url": None,
         }
+        if artwork:
+            entry["product_artwork"] = artwork
         entries.append(entry)
     if len(entries) != 19 or len({entry["id"] for entry in entries}) != 19:
         raise RuntimeError("Expected exactly 18 independent Tools and one optional Pipe")
@@ -113,7 +122,10 @@ def build_assets(source_commit: str, tag: str = DEFAULT_TAG) -> dict[str, bytes]
         "schema_version": 1, "repository": REPOSITORY, "release_tag": tag,
         "source_commit": source_commit, "distribution": "first_party_github_release",
         "official_community_publication_verified": False,
-        "versions": {"tools": "0.1.1", "optional_pipe": "0.1.5"},
+        "versions": {"tools": "0.1.1", "optional_pipe": "0.1.5", "tool_overrides": {
+            entry["service_id"]: entry["version"] for entry in entries
+            if entry["kind"] == "tool" and entry["version"] != "0.1.1"
+        }},
         "count": len(entries), "entries": entries,
         "import_contract": {
             "host_reference": "Open WebUI v0.12.3",

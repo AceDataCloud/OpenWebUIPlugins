@@ -46,8 +46,8 @@ SERVICES = (
         Action("generate_lyrics", "/acemusic/lyrics", "prompt: str, style: str = ''", "{'prompt': prompt, **({'style': style} if style else {})}", "Generate original lyrics independently of audio creation.", async_task=False),
     )),
     Service("gpt_image", "GPT Image", "/openai/tasks", (
-        Action("generate_image", "/openai/images/generations", "prompt: str, model: str = 'gpt-image-2', size: str = '1024x1024', quality: str = 'low'", "{'prompt': prompt, 'model': model, 'size': size, 'quality': quality, 'n': 1, 'response_format': 'url', 'async': True}", "Generate one image from a text prompt.", "if not prompt.strip(): raise ValueError('Prompt is required.')"),
-        Action("edit_image", "/openai/images/edits", "prompt: str, image_url: str, model: str = 'gpt-image-2', size: str = '1024x1024', quality: str = 'low'", "{'prompt': prompt, 'image': image_url, 'model': model, 'size': size, 'quality': quality, 'n': 1, 'response_format': 'url', 'async': True}", "Edit one image from a public HTTPS reference and prompt.", "if not prompt.strip() or not image_url.startswith('https://'): raise ValueError('Prompt and HTTPS image URL are required.')"),
+        Action("generate_image", "/openai/images/generations", "prompt: str, model: str = 'gpt-image-2', size: str = '1024x1024', quality: str = 'low'", "{'prompt': prompt, 'model': model, 'size': size, 'quality': quality, 'n': 1, 'response_format': 'url', 'async': True}", "Generate one GPT Image picture from a text prompt.", "if not prompt.strip(): raise ValueError('Prompt is required.')\n        self._require_gpt_image_model(model)"),
+        Action("edit_image", "/openai/images/edits", "prompt: str, image_url: str, model: str = 'gpt-image-2', size: str = '1024x1024', quality: str = 'low'", "{'prompt': prompt, 'image': image_url, 'model': model, 'size': size, 'quality': quality, 'n': 1, 'response_format': 'url', 'async': True}", "Edit one GPT Image picture from a public HTTPS reference and prompt.", "if not prompt.strip() or not image_url.startswith('https://'): raise ValueError('Prompt and HTTPS image URL are required.')\n        self._require_gpt_image_model(model)"),
     )),
     Service("suno", "Suno", "/suno/tasks", (
         Action("generate_music", "/suno/audios", "prompt: str, model: str = 'chirp-v6', instrumental: bool = True", "{'action': 'generate', 'prompt': prompt, 'model': model, 'custom': False, 'instrumental': instrumental, 'async': True}", "Generate a music track from a prompt.", "if not prompt.strip(): raise ValueError('Prompt is required.')"),
@@ -145,7 +145,7 @@ description: {description}
 tags: {tags}
 required_open_webui_version: 0.11.4
 requirements: httpx
-version: 0.1.1
+version: {version}
 licence: MIT
 """
 
@@ -277,7 +277,33 @@ class Tools:
             raise RuntimeError("Ace Data Cloud returned invalid JSON.") from None
         if not isinstance(value, (dict, list)):
             raise RuntimeError("Ace Data Cloud returned an invalid result.")
-        return self._result(value, task_id)
+{task_scope_guard}        return self._result(value, task_id)
+'''
+
+
+GPT_IMAGE_SCOPE = '''    def _is_gpt_image_model(self, model) -> bool:
+        return isinstance(model, str) and model.startswith("gpt-image-")
+
+    def _require_gpt_image_model(self, model: str) -> None:
+        if not self._is_gpt_image_model(model):
+            raise ValueError("Select a GPT Image model for this Tool.")
+
+    def _require_gpt_image_task(self, value, task_id: str) -> None:
+        if isinstance(value, dict):
+            original_request = value.get("request")
+            if isinstance(original_request, str):
+                try:
+                    original_request = json.loads(original_request)
+                except ValueError:
+                    original_request = None
+            if (
+                value.get("id") == task_id
+                and value.get("type") in ("images", "images_generations", "images_edits")
+                and isinstance(original_request, dict)
+                and self._is_gpt_image_model(original_request.get("model"))
+            ):
+                return
+        raise ValueError("GPT Image task not found. Use an owned GPT Image task ID.")
 '''
 
 
@@ -313,8 +339,16 @@ def render_service(service: Service) -> str:
             '            return {"status": "partial_failed", "success": False, "task_id": task_id, '
             '"media_urls": self._media_urls(delivered), "result": clean}\n'
         )
+    is_gpt_image = service.slug == "gpt_image"
+    task_scope_guard = (
+        '        if path == "/openai/tasks":\n'
+        '            self._require_gpt_image_task(value, task_id)\n'
+    ) if is_gpt_image else ""
     parts = [COMMON.format(title=service.title, description=description, tags=tags,
-                           partial_result=partial_result).rstrip()]
+                           partial_result=partial_result, task_scope_guard=task_scope_guard,
+                           version="0.1.2" if is_gpt_image else "0.1.1").rstrip()]
+    if is_gpt_image:
+        parts.append(GPT_IMAGE_SCOPE.rstrip())
     if service.task_path:
         parts.append(
             "    async def retrieve_task(self, task_id: str, __user__: dict | None = None) -> dict:\n"

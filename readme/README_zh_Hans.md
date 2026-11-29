@@ -6,6 +6,8 @@
 
 ## 按服务名独立发现和安装
 
+[ACE Music、Suno 和 GPT Image 独立导入](../docs/community/imports/README.md)提供直接下载、权限步骤和原任务查询示例。
+
 本次拟发布标题以用户搜索的服务名开头，采用 **Suno / Seedance / Happy Horse / GPT Image / Nano Banana by Ace Data Cloud**。这是 Ace 提供的集成，不冒充服务创建方官方。每项只需一个 Tool 文件，无须安装其他服务或另开 Pipelines。
 
 **2026-10-18：Community 正式帖/Get 链接尚未核实，不把手动导入算官方上线。** 已准备每项独立教程与稿件；正式发布后须由现有账号人工查重，核对作者、源码及网站接受的标签和分类。
