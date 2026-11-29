@@ -1,0 +1,47 @@
+name: Native Open WebUI host proof
+on:
+  push:
+    branches: [ci/openwebui-current-host-20261130]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch released ToolForm assets and verify their hashes
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ace-openwebui"
+          base='https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.5'
+          for tool in acemusic suno gpt_image; do
+            curl -fsSL --retry 2 "$base/$tool.tool.json" -o "$RUNNER_TEMP/ace-openwebui/$tool.tool.json"
+          done
+          cd "$RUNNER_TEMP/ace-openwebui"
+          sha256sum --check <<'HASHES'
+          20c44624bce8954aa936d142bd89af562800bc61048a0b472c78c7904aae8f7f  acemusic.tool.json
+          2dcc7e1d7aea1d9c0d6373c3368288dcf2909baecf545482ab7a99a53766004f  suno.tool.json
+          48753c778e18e7226c17ab571f54cdbb174edfbb54b376a8a40cc614fe67961e  gpt_image.tool.json
+          HASHES
+      - name: Start official Open WebUI v0.13.5 without outbound network
+        run: |
+          docker pull ghcr.io/open-webui/open-webui:v0.13.5-slim
+          docker run --detach --name ace-openwebui --network none \
+            -v "$RUNNER_TEMP/ace-openwebui:/proof" -v "$PWD/.ci:/fixture:ro" \
+            -e WEBUI_AUTH=True -e ENABLE_SIGNUP=True -e DEFAULT_USER_ROLE=user \
+            -e ENABLE_PLUGINS=True -e ENABLE_TOOLS=True -e OFFLINE_MODE=True -e HF_HUB_OFFLINE=1 \
+            -e ENABLE_OPENAI_API=False -e ENABLE_OLLAMA_API=False -e ENABLE_PIP_INSTALL_FRONTMATTER_REQUIREMENTS=False \
+            -e RAG_EMBEDDING_ENGINE=ollama -e ENABLE_PERSISTENT_CONFIG=False \
+            ghcr.io/open-webui/open-webui:v0.13.5-slim
+      - name: Import tools and exercise access and readback fixtures
+        run: docker exec -w /app/backend ace-openwebui python /fixture/current-host-fixture.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-open-webui-proof
+          path: ${{ runner.temp }}/ace-openwebui/host-proof.json
+          if-no-files-found: warn
+      - name: Stop disposable host
+        if: always()
+        run: docker rm -f ace-openwebui || true
