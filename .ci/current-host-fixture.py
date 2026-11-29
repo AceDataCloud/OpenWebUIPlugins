@@ -50,12 +50,18 @@ def wait():
     raise RuntimeError(f"Native host did not become ready ({reason})")
 
 
-def signup(name):
-    status, user = request("/api/v1/auths/signup", {
-        "name": name, "email": name.lower()+"@example.test", "password": secrets.token_urlsafe(24),
-    })
-    assert status in (200, 201), status
-    return user
+def user_form(name):
+    return {"name": name, "email": name.lower()+"@example.test", "password": secrets.token_urlsafe(24)}
+
+
+def create_fixture_users():
+    status, owner = request("/api/v1/auths/signup", user_form("FixtureAdmin"))
+    assert status in (200, 201), ("initial administrator signup", status)
+    # Open WebUI automatically disables public signup after creating the first administrator.
+    ordinary_form = {**user_form("FixtureUser"), "role": "user"}
+    status, ordinary = request("/api/v1/auths/add", ordinary_form, owner["token"])
+    assert status in (200, 201), ("administrator provisioning an ordinary user", status)
+    return owner, ordinary
 
 
 def import_forms(owner, ordinary):
@@ -140,8 +146,7 @@ async def invoke(rows):
 
 
 wait()
-owner=signup("FixtureAdmin")
-ordinary=signup("FixtureUser")
+owner, ordinary = create_fixture_users()
 assert owner["role"]=="admin" and ordinary["role"]=="user",(owner["role"],ordinary["role"])
 rows=import_forms(owner,ordinary)
 asyncio.run(invoke(rows))
