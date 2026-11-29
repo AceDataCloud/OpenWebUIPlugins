@@ -35,7 +35,7 @@ jobs:
             -e RAG_EMBEDDING_ENGINE=ollama -e ENABLE_PERSISTENT_CONFIG=False \
             ghcr.io/open-webui/open-webui:v0.13.5-slim
       - name: Import tools and exercise access and readback fixtures
-        run: docker exec -w /app/backend ace-openwebui python /fixture/current-host-fixture.py
+        run: docker exec -w /app/backend -e PYTHONPATH=/app/backend ace-openwebui python /fixture/current-host-fixture.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
