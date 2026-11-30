@@ -77,6 +77,12 @@ def build_assets(
         import_name = path.stem + "." + kind + ".json"
         import_data = json_bytes([form])
         archive_name = "acedatacloud-" + path.stem.replace("_", "-") + "-openwebui-" + kind + "-" + frontmatter["version"] + ".zip"
+        standalone_guide = Path("docs/community/imports") / f"{path.stem}.md"
+        guide_paths = guides.get(path.stem, [])
+        if (ROOT / standalone_guide).is_file():
+            guide_paths = [standalone_guide.as_posix(), *guide_paths]
+        guide_base = f"{REPOSITORY}/blob/{source_commit}/"
+        setup_path = guide_paths[0] if guide_paths else "README.md"
         entry_files = {
             path.name: source, import_name: import_data,
             "LICENSE": (ROOT / "LICENSE").read_bytes(),
@@ -94,7 +100,7 @@ def build_assets(
                 "The optional Pipe imports disabled and must be enabled intentionally. "
                 "Each user configures their own application Key in that item's User Valves. "
                 "Tool billable switches default off. Never generate a task just to poll.\n\n"
-                f"English/Chinese setup: {REPOSITORY}/blob/{source_commit}/README.md\n\n"
+                f"Setup: {guide_base}{setup_path}\n\n"
                 "These are first-party GitHub download assets, not a published Open WebUI Community post.\n"
             ).encode(),
         }
@@ -118,7 +124,7 @@ def build_assets(
             "python_asset": {"name": path.name, "url": download_base + path.name, "sha256": digest(source)},
             "import_asset": {"name": import_name, "url": download_base + import_name, "sha256": digest(import_data)},
             "zip_asset": {"name": archive_name, "url": download_base + archive_name, "sha256": digest(assets[archive_name])},
-            "guides": [REPOSITORY + "/blob/" + source_commit + "/" + guide for guide in guides.get(path.stem, [])],
+            "guides": [guide_base + guide for guide in guide_paths],
             "default_access_grants": [], "contains_credentials": False,
             "auto_enabled": False, "official_community_url": None,
         }
