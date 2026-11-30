@@ -1,4 +1,4 @@
-name: Verify seven independent Open WebUI ToolForms
+name: Verify seven public Open WebUI ToolForms
 on:
   push:
     branches: [ci/openwebui-native-seven-imports-20261201]
@@ -12,16 +12,24 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
-      - name: Build the reviewed ToolForms
+      - name: Download the published ToolForms
         run: |
           set -euo pipefail
-          git worktree add --detach "$RUNNER_TEMP/author-source" "$AUTHOR_HEAD"
-          cd "$RUNNER_TEMP/author-source"
-          python3 scripts/build_release.py --tag v0.1.7 --tool happy_horse --tool veo --tool nano_banana --tool seedance --tool seedream --tool wan --tool google_search --output-dir "$RUNNER_TEMP/ace-openwebui"
+          mkdir -p "$RUNNER_TEMP/ace-openwebui"
           cd "$RUNNER_TEMP/ace-openwebui"
-          sha256sum --check SHA256SUMS
-        env:
-          AUTHOR_HEAD: 8c3b582d6b3306be775a4e90335997d2ed62068a
+          release='https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.7'
+          for tool in happy_horse veo nano_banana seedance seedream wan google_search; do
+            curl --fail --silent --show-error --location --retry 3 -o "$tool.tool.json" "$release/$tool.tool.json"
+          done
+          sha256sum --check <<'HASHES'
+          31f40ba7d6b6c5b0cb8ebeb2b60ae8d133fd3151c00e88eceaa807fda2774740  google_search.tool.json
+          664712220ab902ebadf869e17308f6d58e6e290ac08d1e7b78bee6f331c0372f  happy_horse.tool.json
+          c4af9475cb3323f813366969ae05ef53ed644e82288b55175fe8f528c3f9e476  nano_banana.tool.json
+          c39302f24214b17e6bdd297f2d671bb0b1f4a1d868bba3ee7ed0a2854ce8ed39  seedance.tool.json
+          fc1d35ede65237512e8cb97c6af0a9a26d37ca8ab09f5bc77655255859b2c27a  seedream.tool.json
+          7cd9a026115bc77050308f8e469cbbf620f7d5ec275145c2b6dbd53479306751  veo.tool.json
+          c798b8236d12dd2bccad1f962350efd455e2e6a31bae88b61d779aafaa1076de  wan.tool.json
+          HASHES
       - name: Start official Open WebUI v0.13.5 without outbound network
         run: |
           image='ghcr.io/open-webui/open-webui:v0.13.5-slim@sha256:f5c36d2d6c39fa6dac100ef6907d741b9571ab3d7be2368a06fa6fc13c35e25f'
@@ -33,7 +41,7 @@ jobs:
             -e ENABLE_PLUGINS=True -e ENABLE_TOOLS=True -e OFFLINE_MODE=True -e HF_HUB_OFFLINE=1 \
             -e ENABLE_OPENAI_API=False -e ENABLE_OLLAMA_API=False -e ENABLE_PIP_INSTALL_FRONTMATTER_REQUIREMENTS=False \
             -e RAG_EMBEDDING_ENGINE=ollama -e ENABLE_PERSISTENT_CONFIG=False "$image"
-      - name: Verify the native import and scoped GPT Image behavior
+      - name: Verify native import and access control for seven Tools
         run: docker exec -w /app/backend -e PYTHONPATH=/app/backend ace-openwebui python /fixture/native-host-next-fixture.py
       - uses: actions/upload-artifact@v4
         if: always()
