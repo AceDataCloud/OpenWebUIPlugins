@@ -7,7 +7,7 @@ description: Generate or edit GPT Image pictures through Ace Data Cloud and retr
 tags: gpt-image, image-generation, image-editing, ace-data-cloud
 required_open_webui_version: 0.11.4
 requirements: httpx
-version: 0.1.1
+version: 0.1.2
 licence: MIT
 """
 
@@ -139,7 +139,33 @@ class Tools:
             raise RuntimeError("Ace Data Cloud returned invalid JSON.") from None
         if not isinstance(value, (dict, list)):
             raise RuntimeError("Ace Data Cloud returned an invalid result.")
+        if path == "/openai/tasks":
+            self._require_gpt_image_task(value, task_id)
         return self._result(value, task_id)
+
+    def _is_gpt_image_model(self, model) -> bool:
+        return isinstance(model, str) and model.startswith("gpt-image-")
+
+    def _require_gpt_image_model(self, model: str) -> None:
+        if not self._is_gpt_image_model(model):
+            raise ValueError("Select a GPT Image model for this Tool.")
+
+    def _require_gpt_image_task(self, value, task_id: str) -> None:
+        if isinstance(value, dict):
+            original_request = value.get("request")
+            if isinstance(original_request, str):
+                try:
+                    original_request = json.loads(original_request)
+                except ValueError:
+                    original_request = None
+            if (
+                value.get("id") == task_id
+                and value.get("type") in ("images", "images_generations", "images_edits")
+                and isinstance(original_request, dict)
+                and self._is_gpt_image_model(original_request.get("model"))
+            ):
+                return
+        raise ValueError("GPT Image task not found. Use an owned GPT Image task ID.")
 
     async def retrieve_task(self, task_id: str, __user__: dict | None = None) -> dict:
         """Read the status and result of an existing task without submitting a new generation.
@@ -151,7 +177,7 @@ class Tools:
 
 
     async def generate_image(self, prompt: str, model: str = 'gpt-image-2', size: str = '1024x1024', quality: str = 'low', __user__: dict | None = None) -> dict:
-        """Generate one image from a text prompt. One invocation may be billable. Use retrieve_task with the returned task ID; never repeat this call to poll.
+        """Generate one GPT Image picture from a text prompt. One invocation may be billable. Use retrieve_task with the returned task ID; never repeat this call to poll.
 
         :param prompt: Text instruction. One call may incur service charges.
         :param model: Public Ace Data Cloud model ID available to your key.
@@ -159,12 +185,13 @@ class Tools:
         :param quality: Requested output quality; low is the inexpensive first run.
         """
         if not prompt.strip(): raise ValueError('Prompt is required.')
+        self._require_gpt_image_model(model)
         payload = {'prompt': prompt, 'model': model, 'size': size, 'quality': quality, 'n': 1, 'response_format': 'url', 'async': True}
         return await self._post('/openai/images/generations', payload, self._key(__user__, billable=True))
 
 
     async def edit_image(self, prompt: str, image_url: str, model: str = 'gpt-image-2', size: str = '1024x1024', quality: str = 'low', __user__: dict | None = None) -> dict:
-        """Edit one image from a public HTTPS reference and prompt. One invocation may be billable. Use retrieve_task with the returned task ID; never repeat this call to poll.
+        """Edit one GPT Image picture from a public HTTPS reference and prompt. One invocation may be billable. Use retrieve_task with the returned task ID; never repeat this call to poll.
 
         :param prompt: Text instruction. One call may incur service charges.
         :param image_url: Public HTTPS image URL that you are allowed to process.
@@ -173,5 +200,6 @@ class Tools:
         :param quality: Requested output quality; low is the inexpensive first run.
         """
         if not prompt.strip() or not image_url.startswith('https://'): raise ValueError('Prompt and HTTPS image URL are required.')
+        self._require_gpt_image_model(model)
         payload = {'prompt': prompt, 'image': image_url, 'model': model, 'size': size, 'quality': quality, 'n': 1, 'response_format': 'url', 'async': True}
         return await self._post('/openai/images/edits', payload, self._key(__user__, billable=True))

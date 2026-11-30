@@ -89,6 +89,53 @@ class ToolSafetyTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result["status"], "pending")
         self.assertEqual(captured, [("/openai/tasks", {"action": "retrieve", "id": "task123"}, "task123")])
 
+    async def test_gpt_image_submission_rejects_other_image_families_before_http(self):
+        module = load(ROOT / "tools" / "gpt_image.py")
+        tool = module.Tools()
+        user = {"valves": tool.UserValves(API_KEY="fixture", ALLOW_BILLABLE_CALLS=True)}
+        with patch.object(module.httpx, "AsyncClient") as client:
+            for model in ("nano-banana-2", "dall-e-3", "gpt-4.1"):
+                with self.subTest(model=model):
+                    with self.assertRaisesRegex(ValueError, "GPT Image model"):
+                        await tool.generate_image("A blue cube", model=model, __user__=user)
+                    with self.assertRaisesRegex(ValueError, "GPT Image model"):
+                        await tool.edit_image("A blue cube", "https://example.test/input.png", model=model, __user__=user)
+            client.assert_not_called()
+
+    async def test_gpt_image_lookup_enforces_original_id_and_public_model(self):
+        module = load(ROOT / "tools" / "gpt_image.py")
+        tool = module.Tools()
+        user = {"valves": tool.UserValves(API_KEY="fixture")}
+        sample = {
+            "id": "original", "type": "images", "request": {"model": "gpt-image-2.6-flare:official"},
+            "finished_at": 10,
+            "response": {"success": True, "data": [{"url": "https://example.test/completed.png"}]},
+        }
+        real_client = httpx.AsyncClient
+        calls = []
+
+        def transport(request):
+            calls.append(json.loads(request.content))
+            return httpx.Response(200, json=sample)
+
+        with patch.object(module.httpx, "AsyncClient", side_effect=lambda **kwargs: real_client(transport=httpx.MockTransport(transport), **kwargs)):
+            result = await tool.retrieve_task("original", __user__=user)
+            self.assertEqual(result["task_id"], "original")
+            self.assertEqual(result["media_urls"], ["https://example.test/completed.png"])
+            self.assertNotIn("request", result["result"])
+            sample.update(type="images_edits", request=json.dumps({"model": "gpt-image-1"}), finished_at=None)
+            self.assertEqual((await tool.retrieve_task("original", __user__=user))["status"], "pending")
+            for mutation in (
+                {"id": "other"}, {"type": "chat_completions_image"},
+                {"request": {"model": "nano-banana-2"}}, {"request": "invalid JSON"},
+            ):
+                with self.subTest(mutation=mutation):
+                    sample.update(id="original", type="images_generations", request={"model": "gpt-image-1"})
+                    sample.update(mutation)
+                    with self.assertRaisesRegex(ValueError, "GPT Image task not found"):
+                        await tool.retrieve_task("original", __user__=user)
+        self.assertEqual(calls, [{"action": "retrieve", "id": "original"}] * 6)
+
     async def test_fish_model_is_sent_as_header(self):
         module = load(ROOT / "tools" / "fish_audio.py")
         tool = module.Tools()

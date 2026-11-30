@@ -1,6 +1,6 @@
 # GPT Image by Ace Data Cloud
 
-LOCAL PUBLICATION DRAFT — not yet posted. Version 0.1.1.
+LOCAL PUBLICATION DRAFT — not yet posted. Version 0.1.2.
 
 Generate or edit GPT Image pictures through Ace Data Cloud and retrieve the same image task.
 
@@ -11,7 +11,7 @@ Integration by Ace Data Cloud. Not an official plugin from the named model/servi
 - Suggested category, only if offered by the website: Images.
 - Author/publisher: **Ace Data Cloud**, using the existing Ace-controlled account. Publisher icon, only if the form offers it: [Ace mark](../../_assets/acedata-mark.png); not the named service creator's logo.
 - Official post/Get URL: **pending**. Do not substitute a repository or search URL for a verified listing.
-- Source: [tools/gpt_image.py](https://github.com/AceDataCloud/OpenWebUIPlugins/blob/v0.1.1/tools/gpt_image.py); SHA-256 `1c23170eee5a4412780b7c1516ec61f33f002de00e1bb877dea46dd75f2085ee`.
+- Source: [tools/gpt_image.py](https://github.com/AceDataCloud/OpenWebUIPlugins/blob/v0.1.1/tools/gpt_image.py); SHA-256 `65eedbaa7e7baba2f4faae966345ffa1a077346c772def4f9089d6ca89c96260`.
 - [English walkthrough](../../readme/services/gpt_image.md) · [中文教程](../../readme/services/zh-Hans/gpt_image.md). Convert these to absolute merged-source URLs in the website form.
 - [Get the correct Key](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) · [Check price/access](https://platform.acedata.cloud/models?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen).
 - Allowed APIs: `/openai/images/edits`, `/openai/images/generations`, `/openai/tasks`.
