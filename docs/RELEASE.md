@@ -8,6 +8,8 @@ The source [PR #1](https://github.com/AceDataCloud/OpenWebUIPlugins/pull/1) merg
 
 [Release v0.1.7](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/tag/v0.1.7) adds separate archives and import guides for HappyHorse, Veo, Nano Banana, Seedance, Seedream, Wan, and Google Search. Each archive includes its own product artwork.
 
+[Release v0.1.8](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/tag/v0.1.8) adds separate archives and import guides for Fish Audio, Flux, Grok, Kling, MiniMax H3, and Qwen Image. Each ZIP includes product artwork and the link to its pinned guide.
+
 Use the [release page](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/tag/v0.1.1), `manifest.json` and `SHA256SUMS`. Every service has its own Python file, JSON import and small ZIP. For example, Suno uses `suno.py`, `suno.tool.json`, or `acedatacloud-suno-openwebui-tool-0.1.1.zip`. The optional model Function uses `acedatacloud_pipe.function.json`. The complete ZIP is optional; it is not a requirement to use one Tool.
 
 Before importing, compare the asset's SHA-256 with `SHA256SUMS` and read the complete Python code. Imports run code inside Open WebUI. Nothing in these assets contains a Key, a User Valve value, a user ID or a Read grant.
