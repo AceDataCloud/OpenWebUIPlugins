@@ -1,4 +1,4 @@
-name: Verify six independent Open WebUI ToolForms
+name: Verify six public Open WebUI ToolForms
 on:
   push:
     branches: [ci/openwebui-native-six-imports-20261201]
@@ -12,16 +12,23 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
-      - name: Build the reviewed ToolForms
+      - name: Download the published ToolForms
         run: |
           set -euo pipefail
-          git worktree add --detach "$RUNNER_TEMP/author-source" "$AUTHOR_HEAD"
-          cd "$RUNNER_TEMP/author-source"
-          python3 scripts/build_release.py --tag v0.1.8 --tool fish_audio --tool flux --tool grok --tool kling --tool minimax_h3 --tool qwen_image --output-dir "$RUNNER_TEMP/ace-openwebui"
+          mkdir -p "$RUNNER_TEMP/ace-openwebui"
           cd "$RUNNER_TEMP/ace-openwebui"
-          sha256sum --check SHA256SUMS
-        env:
-          AUTHOR_HEAD: 2382f02366fe4d82d83d3899105456096a030a6b
+          release='https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.8'
+          for tool in fish_audio flux grok kling minimax_h3 qwen_image; do
+            curl --fail --silent --show-error --location --retry 3 -o "$tool.tool.json" "$release/$tool.tool.json"
+          done
+          sha256sum --check <<'HASHES'
+          d362b8caf5d6e0868ddc07ef7cc61a12237c5b85436523575b681736c743da83  fish_audio.tool.json
+          4d230e69457839166b337a49633d2c52a9a43d4ea589d604afb0994086fd3c93  flux.tool.json
+          18f6ddc39bacfb9d9a10f04dbb9d7193fd9fdcbc30fa162f84bd6e2a8e6cd080  grok.tool.json
+          950a633c9285728ae7f745fb4d90c553007021703543fe87f60b9a75406567ad  kling.tool.json
+          6c8a8da1dcd308c1141de644506b11328d61eed42d4a37613c9a2a1294d07a05  minimax_h3.tool.json
+          bf17ad595d260da6aa29df6c66587a3a24914d035ef37b14fe86b0a9ef7943d4  qwen_image.tool.json
+          HASHES
       - name: Start official Open WebUI v0.13.5 without outbound network
         run: |
           image='ghcr.io/open-webui/open-webui:v0.13.5-slim@sha256:f5c36d2d6c39fa6dac100ef6907d741b9571ab3d7be2368a06fa6fc13c35e25f'
