@@ -1,6 +1,6 @@
 # Import one Open WebUI Tool
 
-Download the ToolForm for the service you use. Each ToolForm keeps its own Tool ID, private access, an empty masked application key, and billable calls off by default. Separate ZIPs include product artwork. [ACE Music, Suno and GPT Image v0.1.6](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/tag/v0.1.6) · [Seven search, image and video tools v0.1.7](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/tag/v0.1.7)
+Download the ToolForm for the service you use. Each ToolForm keeps its own Tool ID, private access, an empty masked application key, and billable calls off by default. Separate ZIPs include product artwork. [ACE Music, Suno and GPT Image v0.1.6](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/tag/v0.1.6) · [Search, image and video tools v0.1.7](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/tag/v0.1.7) · [Audio, image and video tools v0.1.8](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/tag/v0.1.8)
 
 | Service | Import file | Product walkthrough |
 | --- | --- | --- |
@@ -15,6 +15,13 @@ Download the ToolForm for the service you use. Each ToolForm keeps its own Tool 
 | Seedream | [seedream.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.7/seedream.tool.json) | [Seedream guide](seedream.md) |
 | Wan | [wan.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.7/wan.tool.json) | [Wan guide](wan.md) |
 | Google Search | [google_search.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.7/google_search.tool.json) | [Google Search guide](google_search.md) |
+
+| Fish Audio | [fish_audio.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.8/fish_audio.tool.json) | [Fish Audio guide](fish_audio.md) |
+| Flux | [flux.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.8/flux.tool.json) | [Flux guide](flux.md) |
+| Grok | [grok.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.8/grok.tool.json) | [Grok guide](grok.md) |
+| Kling | [kling.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.8/kling.tool.json) | [Kling guide](kling.md) |
+| MiniMax H3 | [minimax_h3.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.8/minimax_h3.tool.json) | [MiniMax H3 guide](minimax_h3.md) |
+| Qwen Image | [qwen_image.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.8/qwen_image.tool.json) | [Qwen Image guide](qwen_image.md) |
 
 ## Native import
 

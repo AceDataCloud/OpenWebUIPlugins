@@ -54,6 +54,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(set(entries), {
             "acemusic", "suno", "gpt_image", "google_search", "happy_horse",
             "nano_banana", "seedance", "seedream", "veo", "wan",
+            "fish_audio", "flux", "grok", "kling", "minimax_h3", "qwen_image",
         })
         self.assertEqual(len({entry["product_artwork"]["sha256"] for entry in entries.values()}), len(entries))
         for service_id, entry in entries.items():
