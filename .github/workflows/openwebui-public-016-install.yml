@@ -1,0 +1,50 @@
+name: Validate Open WebUI v0.1.6 public ToolForms
+on:
+  push:
+    branches: [ci/openwebui-public-016-install-20261201]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Download the published Open WebUI ToolForms
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ace-openwebui"
+          cd "$RUNNER_TEMP/ace-openwebui"
+          release='https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.6'
+          for tool in acemusic suno gpt_image; do
+            curl --fail --silent --show-error --location --retry 3 -o "$tool.tool.json" "$release/$tool.tool.json"
+          done
+          sha256sum --check <<'HASHES'
+          20c44624bce8954aa936d142bd89af562800bc61048a0b472c78c7904aae8f7f  acemusic.tool.json
+          2dcc7e1d7aea1d9c0d6373c3368288dcf2909baecf545482ab7a99a53766004f  suno.tool.json
+          adcb3edd0e1ae70a4193baaa5d997de51c91e181f2bbb52c9654613e47803b72  gpt_image.tool.json
+          HASHES
+      - name: Start official Open WebUI v0.13.5 without outbound network
+        run: |
+          image='ghcr.io/open-webui/open-webui:v0.13.5-slim@sha256:f5c36d2d6c39fa6dac100ef6907d741b9571ab3d7be2368a06fa6fc13c35e25f'
+          docker pull "$image"
+          docker run --detach --name ace-openwebui --network none \
+            -v "$RUNNER_TEMP/ace-openwebui:/proof" -v "$PWD/.ci:/fixture:ro" \
+            -e WEBUI_SECRET_KEY="$(openssl rand -hex 32)" \
+            -e WEBUI_AUTH=True -e ENABLE_SIGNUP=True -e DEFAULT_USER_ROLE=user \
+            -e ENABLE_PLUGINS=True -e ENABLE_TOOLS=True -e OFFLINE_MODE=True -e HF_HUB_OFFLINE=1 \
+            -e ENABLE_OPENAI_API=False -e ENABLE_OLLAMA_API=False -e ENABLE_PIP_INSTALL_FRONTMATTER_REQUIREMENTS=False \
+            -e RAG_EMBEDDING_ENGINE=ollama -e ENABLE_PERSISTENT_CONFIG=False "$image"
+      - name: Verify the native import and scoped GPT Image behavior
+        run: docker exec -w /app/backend -e PYTHONPATH=/app/backend ace-openwebui python /fixture/native-host-artwork-fixture.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: independent-open-webui-host-proof
+          path: ${{ runner.temp }}/ace-openwebui/host-proof.json
+          if-no-files-found: warn
+      - name: Stop disposable host
+        if: always()
+        run: docker rm -f ace-openwebui || true
