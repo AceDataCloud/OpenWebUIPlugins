@@ -7,7 +7,6 @@ Download the ToolForm for the service you use. Each ToolForm keeps its own Tool 
 | ACE Music | [acemusic.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.6/acemusic.tool.json) | [ACE Music guide](acemusic.md) |
 | Suno | [suno.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.6/suno.tool.json) | [Suno guide](suno.md) |
 | GPT Image | [gpt_image.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.6/gpt_image.tool.json) | [GPT Image guide](gpt_image.md) |
-
 | HappyHorse | [happy_horse.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.7/happy_horse.tool.json) | [HappyHorse guide](happy_horse.md) |
 | Veo | [veo.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.7/veo.tool.json) | [Veo guide](veo.md) |
 | Nano Banana | [nano_banana.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.7/nano_banana.tool.json) | [Nano Banana guide](nano_banana.md) |
@@ -15,7 +14,6 @@ Download the ToolForm for the service you use. Each ToolForm keeps its own Tool 
 | Seedream | [seedream.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.7/seedream.tool.json) | [Seedream guide](seedream.md) |
 | Wan | [wan.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.7/wan.tool.json) | [Wan guide](wan.md) |
 | Google Search | [google_search.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.7/google_search.tool.json) | [Google Search guide](google_search.md) |
-
 | Fish Audio | [fish_audio.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.8/fish_audio.tool.json) | [Fish Audio guide](fish_audio.md) |
 | Flux | [flux.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.8/flux.tool.json) | [Flux guide](flux.md) |
 | Grok | [grok.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.8/grok.tool.json) | [Grok guide](grok.md) |
