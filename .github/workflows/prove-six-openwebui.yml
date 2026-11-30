@@ -1,0 +1,46 @@
+name: Verify six independent Open WebUI ToolForms
+on:
+  push:
+    branches: [ci/openwebui-native-six-imports-20261201]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Build the reviewed ToolForms
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/author-source" "$AUTHOR_HEAD"
+          cd "$RUNNER_TEMP/author-source"
+          python3 scripts/build_release.py --tag v0.1.8 --tool fish_audio --tool flux --tool grok --tool kling --tool minimax_h3 --tool qwen_image --output-dir "$RUNNER_TEMP/ace-openwebui"
+          cd "$RUNNER_TEMP/ace-openwebui"
+          sha256sum --check SHA256SUMS
+        env:
+          AUTHOR_HEAD: 2382f02366fe4d82d83d3899105456096a030a6b
+      - name: Start official Open WebUI v0.13.5 without outbound network
+        run: |
+          image='ghcr.io/open-webui/open-webui:v0.13.5-slim@sha256:f5c36d2d6c39fa6dac100ef6907d741b9571ab3d7be2368a06fa6fc13c35e25f'
+          docker pull "$image"
+          docker run --detach --name ace-openwebui --network none \
+            -v "$RUNNER_TEMP/ace-openwebui:/proof" -v "$PWD/.ci:/fixture:ro" \
+            -e WEBUI_SECRET_KEY="$(openssl rand -hex 32)" \
+            -e WEBUI_AUTH=True -e ENABLE_SIGNUP=True -e DEFAULT_USER_ROLE=user \
+            -e ENABLE_PLUGINS=True -e ENABLE_TOOLS=True -e OFFLINE_MODE=True -e HF_HUB_OFFLINE=1 \
+            -e ENABLE_OPENAI_API=False -e ENABLE_OLLAMA_API=False -e ENABLE_PIP_INSTALL_FRONTMATTER_REQUIREMENTS=False \
+            -e RAG_EMBEDDING_ENGINE=ollama -e ENABLE_PERSISTENT_CONFIG=False "$image"
+      - name: Verify native import and access control for six Tools
+        run: docker exec -w /app/backend -e PYTHONPATH=/app/backend ace-openwebui python /fixture/native-host-final-fixture.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: six-openwebui-native-proof
+          path: ${{ runner.temp }}/ace-openwebui/host-proof.json
+          if-no-files-found: warn
+      - name: Stop disposable host
+        if: always()
+        run: docker rm -f ace-openwebui || true
