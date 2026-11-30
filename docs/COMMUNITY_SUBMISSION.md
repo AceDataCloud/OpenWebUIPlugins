@@ -1,12 +1,14 @@
 # Open WebUI Community submission pack
 
-**Top 5 service-first release materials (2026-10-18):** [Suno](community/suno.md), [Seedance](community/seedance.md), [Happy Horse](community/happy_horse.md), [GPT Image](community/gpt_image.md), and [Nano Banana](community/nano_banana.md) each have a separate Tool title, description, relevant search terms/tags/category proposal, exact source hash, bilingual onboarding and publication ledger in the [catalog](community/catalog.json). They install independently; no bundle install is required. Current Tool source version is **0.1.1**, the optional model Pipe remains **0.1.0**. There are no verified official post URLs yet.
+The original five service guides cover independent Tools, with proposed search terms and categories, source hashes, bilingual onboarding, and a publication ledger. No official post URLs have been verified. [Suno](community/suno.md) · [Seedance](community/seedance.md) · [Happy Horse](community/happy_horse.md) · [GPT Image](community/gpt_image.md) · [Nano Banana](community/nano_banana.md) · [Catalog](community/catalog.json)
+
+[ACE Music](community/acemusic.md) has its own Tool, released JSON import, and Community post draft. Use its guide for the exact release files and read-only preflight.
 
 Use the service name first, followed by **by Ace Data Cloud**, and explain the publisher relationship. Use Ace's own publisher icon if a field is offered; do not copy a third-party mark or imply creator endorsement. Only enter categories and tags accepted by the real form. A `tags` source hint is not evidence that Community indexed it. Do not add unrelated keywords, promise ranking, or submit another copy of an existing Ace entry.
 
-Tools are the primary type for these five model-callable media actions. A Pipe is reserved for a model/provider in the model picker; the optional Ace personal-model-Key Function is not a replacement for the five independently searchable Tool entries. A separate Pipelines deployment would add an installation requirement without improving these one-file Tool imports.
+Use the **Tool** post type for model-callable media actions. The optional personal-key Pipe adds a model provider to the model picker and uses the **Function** post type.
 
-The [Open WebUI Community guide](https://docs.openwebui.com/ecosystem/community/) uses the **Share** menu inside a running Open WebUI instance. A Function is shared from **Admin Panel → Functions** by an administrator; a Tool is shared from **Workspace → Tools**. The website needs a separate openwebui.com account. The share opens a prefilled post in a new tab, and publication only happens when the signed-in account finishes the post.
+The Open WebUI Community guide uses the **Share** menu inside a running Open WebUI instance. A Function is shared from **Admin Panel → Functions** by an administrator. A Tool is shared from **Workspace → Tools**. The website needs a separate openwebui.com account. The share opens a prefilled post in a new tab, and publication happens when the signed-in account finishes the post. [Open WebUI Community guide](https://docs.openwebui.com/features/extensibility/community)
 
 Ace Data Cloud chat models already work through Open WebUI's native OpenAI-compatible Connection. The Pipe is an **optional** Community Function for users who need a personal model key. Each service remains one separately importable Tool file and one distinct Community post. Keeping the source files in one GitHub repository does not combine the installs. The [service comparison](SERVICES.md#dify-scope-comparison) records where these first-run Tools cover fewer actions than the corresponding Dify plugins; do not describe them as full Dify feature parity.
 
@@ -14,8 +16,8 @@ Ace Data Cloud chat models already work through Open WebUI's native OpenAI-compa
 
 ## Before the first post
 
-1. [Source PR #1](https://github.com/AceDataCloud/OpenWebUIPlugins/pull/1) merged on 2026-10-19. Compare the exact main/release files and hashes in the [release manifest](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/tag/v0.1.1) before sharing; official Community publication remains a separate step.
-2. Use an Ace Data Cloud-controlled openwebui.com account. Import the main-branch Pipe and the desired Tools into an administrator-owned Open WebUI instance, then compare their source against the merged commit. Do not put an API key in any source or Community text.
+1. Select the specific Tool release and verify the import and source hashes before sharing. [Author releases](https://github.com/AceDataCloud/OpenWebUIPlugins/releases)
+2. Use an Ace Data Cloud-controlled openwebui.com account. Import each desired Tool independently into an administrator-owned Open WebUI instance, then compare its source against the release commit. Keep application keys in private User Valves.
 3. Browse the official Community library manually for existing Ace Data Cloud entries before each post. Use the matching existing entry if one exists.
 4. For each item, click **Share** on that installed Function or Tool. Confirm the post type, title, source and links; then publish once. If the form offers a logo/image field, use Ace Data Cloud's existing canonical brand asset and verify the rendered crop. Record the public post URL and commit SHA. Community listings are user-contributed and are not code-security endorsements.
 
@@ -26,6 +28,7 @@ Use these as short descriptions. Use the merged source and link posts to the pub
 | Type | Title | Distinct user-facing description | Source |
 | --- | --- | --- | --- |
 | Optional Pipe | Ace Data Cloud Models | Add administrator-selected Ace Data Cloud chat models with each user's personal application key. Use the native OpenAI-compatible Connection for a shared administrator key. | [Pipe](../functions/acedatacloud_pipe.py) |
+| Tool | ACE Music by Ace Data Cloud | Generate songs or lyrics, import MP3 references, cover or blend tracks you own, and retrieve results by the original task ID. | [ACE Music](../tools/acemusic.py) |
 | Tool | GPT Image by Ace Data Cloud | Generate or edit one image, then query the same task ID for the completed image URL. | [GPT Image](../tools/gpt_image.py) |
 | Tool | Suno by Ace Data Cloud | Generate music or lyrics and retrieve the same music task without resubmitting. | [Suno](../tools/suno.py) |
 | Tool | Seedance by Ace Data Cloud | Submit a short text-to-video task and retrieve its video result by task ID. | [Seedance](../tools/seedance.py) |
