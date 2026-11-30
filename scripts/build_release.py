@@ -45,7 +45,9 @@ def zip_bytes(files: dict[str, bytes]) -> bytes:
     return stream.getvalue()
 
 
-def build_assets(source_commit: str, tag: str = DEFAULT_TAG) -> dict[str, bytes]:
+def build_assets(
+    source_commit: str, tag: str = DEFAULT_TAG, *, tool_ids: frozenset[str] | None = None
+) -> dict[str, bytes]:
     if not re.fullmatch(r"[0-9a-f]{40}", source_commit):
         raise ValueError("An exact 40-character source commit is required")
     if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+(?:-[a-z0-9.-]+)?", tag):
@@ -55,7 +57,14 @@ def build_assets(source_commit: str, tag: str = DEFAULT_TAG) -> dict[str, bytes]
     entries = []
     top5 = json.loads((ROOT / "docs/community/catalog.json").read_text())["independent_entries"]
     guides = {entry["id"]: [entry["readme_en"], entry["readme_zh"]] for entry in top5}
-    for path in [*sorted((ROOT / "tools").glob("*.py")), ROOT / "functions/acedatacloud_pipe.py"]:
+    tools = {path.stem: path for path in sorted((ROOT / "tools").glob("*.py"))}
+    if tool_ids is None:
+        paths = [*tools.values(), ROOT / "functions/acedatacloud_pipe.py"]
+    else:
+        if not tool_ids or not tool_ids <= tools.keys():
+            raise ValueError(f"Select one or more known Tool IDs: {', '.join(sorted(tools))}")
+        paths = [path for tool_id, path in tools.items() if tool_id in tool_ids]
+    for path in paths:
         source = path.read_bytes()
         text = source.decode()
         frontmatter = metadata(text)
@@ -116,13 +125,14 @@ def build_assets(source_commit: str, tag: str = DEFAULT_TAG) -> dict[str, bytes]
         if artwork:
             entry["product_artwork"] = artwork
         entries.append(entry)
-    if len(entries) != 19 or len({entry["id"] for entry in entries}) != 19:
-        raise RuntimeError("Expected exactly 18 independent Tools and one optional Pipe")
+    expected_count = 19 if tool_ids is None else len(tool_ids)
+    if len(entries) != expected_count or len({entry["id"] for entry in entries}) != expected_count:
+        raise RuntimeError(f"Expected exactly {expected_count} independent entries")
     manifest = {
         "schema_version": 1, "repository": REPOSITORY, "release_tag": tag,
         "source_commit": source_commit, "distribution": "first_party_github_release",
         "official_community_publication_verified": False,
-        "versions": {"tools": "0.1.1", "optional_pipe": "0.1.5", "tool_overrides": {
+        "versions": {"tools": "0.1.1", **({"optional_pipe": "0.1.5"} if tool_ids is None else {}), "tool_overrides": {
             entry["service_id"]: entry["version"] for entry in entries
             if entry["kind"] == "tool" and entry["version"] != "0.1.1"
         }},
@@ -136,16 +146,17 @@ def build_assets(source_commit: str, tag: str = DEFAULT_TAG) -> dict[str, bytes]
         },
     }
     assets["manifest.json"] = json_bytes(manifest)
-    full_files = {name: content for name, content in assets.items() if not name.endswith((".zip", ".py"))}
-    for entry in entries:
-        full_files[entry["source_path"]] = (ROOT / entry["source_path"]).read_bytes()
-    for name in ["README.md", "PRIVACY.md", "LICENSE"]:
-        full_files[name] = (ROOT / name).read_bytes()
-    for directory in ["docs", "readme", "scripts", "_assets"]:
-        for path in sorted((ROOT / directory).rglob("*")):
-            if path.is_file() and path.suffix in {".png", ".json", ".md", ".py"}:
-                full_files[path.relative_to(ROOT).as_posix()] = path.read_bytes()
-    assets["acedatacloud-openwebui-" + tag.removeprefix("v") + ".zip"] = zip_bytes(full_files)
+    if tool_ids is None:
+        full_files = {name: content for name, content in assets.items() if not name.endswith((".zip", ".py"))}
+        for entry in entries:
+            full_files[entry["source_path"]] = (ROOT / entry["source_path"]).read_bytes()
+        for name in ["README.md", "PRIVACY.md", "LICENSE"]:
+            full_files[name] = (ROOT / name).read_bytes()
+        for directory in ["docs", "readme", "scripts", "_assets"]:
+            for path in sorted((ROOT / directory).rglob("*")):
+                if path.is_file() and path.suffix in {".png", ".json", ".md", ".py"}:
+                    full_files[path.relative_to(ROOT).as_posix()] = path.read_bytes()
+        assets["acedatacloud-openwebui-" + tag.removeprefix("v") + ".zip"] = zip_bytes(full_files)
     assets["SHA256SUMS"] = "".join(f"{digest(content)}  {name}\n" for name, content in sorted(assets.items())).encode()
     return assets
 
@@ -154,11 +165,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--tag", default=DEFAULT_TAG)
+    parser.add_argument("--tool", action="append", metavar="ID", help="Build only this Tool. Repeat to select more Tools.")
     args = parser.parse_args()
     if subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=normal"], cwd=ROOT, text=True).strip():
         raise RuntimeError("Build release assets only from a clean reviewed commit")
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    assets = build_assets(commit, args.tag)
+    assets = build_assets(commit, args.tag, tool_ids=frozenset(args.tool) if args.tool else None)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for name, content in assets.items():
         path = args.output_dir / name

@@ -1,12 +1,12 @@
 # Import ACE Music, Suno, and GPT Image separately
 
-Choose one service and download its own ToolForm. All three GitHub v0.1.5 files were independently loaded by Open WebUI 0.13.5. Import retained the original Tool ID and defaulted to private access, an empty masked API key, and billable calls off. [Published release](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/tag/v0.1.5) · [Native host acceptance](https://github.com/AceDataCloud/OpenWebUIPlugins/actions/runs/46303821343)
+Choose one service and download its own ToolForm. All three ToolForms were independently loaded by Open WebUI 0.13.5 before release. The v0.1.6 release also provides individual ZIPs with product artwork. Import retained the original Tool ID and defaulted to private access, an empty masked API key, and billable calls off. [Published release](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/tag/v0.1.6) · [Native host acceptance](https://github.com/AceDataCloud/OpenWebUIPlugins/actions/runs/46314307791)
 
 | Service | Import file | Original task lookup |
 | --- | --- | --- |
-| ACE Music | [acemusic.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.5/acemusic.tool.json) | [ACE Music guide](acemusic.md) |
-| Suno | [suno.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.5/suno.tool.json) | [Suno guide](suno.md) |
-| GPT Image | [gpt_image.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.5/gpt_image.tool.json) | [GPT Image guide](gpt_image.md) |
+| ACE Music | [acemusic.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.6/acemusic.tool.json) | [ACE Music guide](acemusic.md) |
+| Suno | [suno.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.6/suno.tool.json) | [Suno guide](suno.md) |
+| GPT Image | [gpt_image.tool.json](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.6/gpt_image.tool.json) | [GPT Image guide](gpt_image.md) |
 
 ## Native import
 
