@@ -2,7 +2,7 @@
 
 ![Suno artwork](../../../_assets/community/suno.png)
 
-Download the independent `suno.tool.json`. The Tool ID is `acedatacloud_suno`, with version `0.1.1` in GitHub v0.1.5. The SHA-256 is `2dcc7e1d7aea1d9c0d6373c3368288dcf2909baecf545482ab7a99a53766004f`. [Download](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.5/suno.tool.json) · [Native import steps](README.md)
+Download the independent `suno.tool.json`. The Tool ID is `acedatacloud_suno`, with version `0.1.1` in GitHub v0.1.6. The SHA-256 is `2dcc7e1d7aea1d9c0d6373c3368288dcf2909baecf545482ab7a99a53766004f`. [Download](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/download/v0.1.6/suno.tool.json) · [Native import steps](README.md)
 
 Use a Suno task already owned by your application. Leave billing off. Use this prompt.
 

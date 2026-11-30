@@ -66,3 +66,19 @@ class ReleaseTests(unittest.TestCase):
             module.build_assets("main")
         with self.assertRaises(ValueError):
             module.build_assets("b" * 40, "../../bad")
+
+    def test_scoped_release_contains_only_selected_independent_tools(self):
+        selected = frozenset({"acemusic", "suno", "gpt_image"})
+        assets = module.build_assets("b" * 40, "v0.1.6", tool_ids=selected)
+        manifest = json.loads(assets["manifest.json"])
+        self.assertEqual({entry["service_id"] for entry in manifest["entries"]}, selected)
+        self.assertNotIn("optional_pipe", manifest["versions"])
+        expected_assets = {"manifest.json", "SHA256SUMS"}
+        for entry in manifest["entries"]:
+            for kind in ("python_asset", "import_asset", "zip_asset"):
+                expected_assets.add(entry[kind]["name"])
+            with zipfile.ZipFile(io.BytesIO(assets[entry["zip_asset"]["name"]])) as archive:
+                self.assertIn("product-artwork.png", archive.namelist())
+        self.assertEqual(set(assets), expected_assets)
+        with self.assertRaises(ValueError):
+            module.build_assets("b" * 40, "v0.1.6", tool_ids=frozenset({"unknown"}))
