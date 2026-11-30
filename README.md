@@ -10,7 +10,7 @@ Connect Ace Data Cloud chat models with Open WebUI's **native OpenAI-compatible 
 
 ## Find a service independently
 
-[Independent import guides for ACE Music, Suno, and GPT Image](docs/community/imports/README.md) include direct ToolForm downloads and same-task lookup examples.
+[Independent import guides](docs/community/imports/README.md) cover ten tools, including downloads with product artwork and walkthroughs for original-task lookup or Google Search.
 
 Users usually search for a service name. The proposed Community titles therefore start with **Suno**, **Seedance**, **Happy Horse**, **GPT Image**, or **Nano Banana**, followed by **by Ace Data Cloud**. These are Ace integrations, not official plugins from those services' creators. Each installs as one Tool file; you do not need to import the other services or run a Pipelines server. As of **2026-10-18**, no verified Community post/Get URL is available for these entries, so the official install step remains pending.
 

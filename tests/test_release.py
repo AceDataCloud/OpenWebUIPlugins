@@ -51,15 +51,23 @@ class ReleaseTests(unittest.TestCase):
         manifest = json.loads(assets["manifest.json"])
         self.assertEqual(manifest["versions"]["tool_overrides"], {"gpt_image": "0.1.2"})
         entries = {entry["service_id"]: entry for entry in manifest["entries"] if "product_artwork" in entry}
-        self.assertEqual(set(entries), {"acemusic", "suno", "gpt_image"})
-        self.assertEqual(len({entry["product_artwork"]["sha256"] for entry in entries.values()}), 3)
-        for entry in entries.values():
-            art = entry["product_artwork"]
-            data = (ROOT / art["source_path"]).read_bytes()
-            self.assertTrue(data.startswith(b"\x89PNG\r\n\x1a\n"))
-            self.assertEqual(module.digest(data), art["sha256"])
-            with zipfile.ZipFile(io.BytesIO(assets[entry["zip_asset"]["name"]])) as archive:
-                self.assertEqual(archive.read(art["zip_member"]), data)
+        self.assertEqual(set(entries), {
+            "acemusic", "suno", "gpt_image", "google_search", "happy_horse",
+            "nano_banana", "seedance", "seedream", "veo", "wan",
+        })
+        self.assertEqual(len({entry["product_artwork"]["sha256"] for entry in entries.values()}), len(entries))
+        for service_id, entry in entries.items():
+            with self.subTest(service=service_id):
+                art = entry["product_artwork"]
+                data = (ROOT / art["source_path"]).read_bytes()
+                self.assertTrue(data.startswith(b"\x89PNG\r\n\x1a\n"))
+                self.assertEqual(module.digest(data), art["sha256"])
+                guide_path = f"docs/community/imports/{service_id}.md"
+                self.assertTrue(entry["guides"][0].endswith(f"/{guide_path}"))
+                self.assertIn(entry["import_asset"]["sha256"], (ROOT / guide_path).read_text())
+                with zipfile.ZipFile(io.BytesIO(assets[entry["zip_asset"]["name"]])) as archive:
+                    self.assertEqual(archive.read(art["zip_member"]), data)
+                    self.assertIn(entry["guides"][0], archive.read("INSTALL.md").decode())
 
     def test_rejects_unpinned_source_or_unsafe_tag(self):
         with self.assertRaises(ValueError):
