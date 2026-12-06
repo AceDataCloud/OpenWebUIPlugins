@@ -26,9 +26,7 @@ Historical real v0.11.4 screenshot, first committed 2026-10-09. It shows manual 
 
 4. Use a name such as `Open WebUI GPT Image`. Set expiry, usage limits and Allowed APIs as appropriate, create, then copy from the application/credential list. Restricted keys need: `/openai/images/edits`, `/openai/images/generations`, `/openai/tasks`.
 
-![Create an optional dedicated credential](../../_assets/tutorial/create-api-key-en.png)
-
-These are redacted Ace Console reference screenshots reused byte-for-byte from [SunoDify](https://github.com/AceDataCloud/SunoDify/tree/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial), downloaded and reviewed 2026-10-18. The old example name says `Dify tutorial`; enter `Open WebUI GPT Image` instead. No real credential is visible. Copy only the token, without `Bearer ` or quotes. A `platform-...` management token is not the service key.
+This redacted Ace Console screenshot comes from [SunoDify](https://github.com/AceDataCloud/SunoDify/tree/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial), downloaded and reviewed 2026-10-18. No real credential is visible. Copy only the token, without `Bearer ` or quotes. A `platform-...` management token is not the service key.
 
 ## 3. Paste the personal Key in Open WebUI
 

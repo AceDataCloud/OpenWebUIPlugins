@@ -26,9 +26,7 @@
 
 4. 名称例如 `Open WebUI Happy Horse`，按需设置有效期、用量和 Allowed APIs，创建后回列表复制。启用 API 限制时应包含：`/happyhorse/tasks`, `/happyhorse/videos`。
 
-![创建可选的专用凭据](../../../_assets/tutorial/create-api-key-en.png)
-
-两张 Ace 控制台脱敏参考图原字节复用自 [SunoDify](https://github.com/AceDataCloud/SunoDify/tree/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial)，2026-10-18 下载复核；旧例名称为 `Dify tutorial`，此处改填 `Open WebUI Happy Horse`。没有可见真实凭据。仅复制 Token 字符串，不带 `Bearer `、引号或遮挡字符；`platform-...` 管理 Token 不能代替服务 Key。
+这张 Ace 控制台脱敏参考图原字节复用自 [SunoDify](https://github.com/AceDataCloud/SunoDify/tree/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial)，2026-10-18 下载复核；没有可见真实凭据。仅复制 Token 字符串，不带 `Bearer `、引号或遮挡字符；`platform-...` 管理 Token 不能代替服务 Key。
 
 ## 3. 在 Open WebUI 粘贴个人 Key
 

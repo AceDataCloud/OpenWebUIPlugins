@@ -28,7 +28,7 @@ Tool frontmatter now uses service-first titles such as **Suno by Ace Data Cloud*
 
 `scripts/build_community_materials.py` generates five distinct local drafts, ten bilingual service walkthroughs and a catalog of exact Tool SHA-256 hashes. Its `--check` mode detects source/material drift. It makes no API call, website search or publication. The catalog's official listing fields stay null until a real public post/Get URL is verified. Categories/tags are suggestions for the actual form, not a claimed official schema or ranking.
 
-The two Key reference images are byte-preserved, redacted Ace Console screenshots from a pinned SunoDify commit; [_assets/tutorial/key-images-source.json](../_assets/tutorial/key-images-source.json) records provenance. The create dialog says `Dify tutorial`; the Open WebUI guides explicitly instruct an Open WebUI-specific name. Existing Open WebUI screenshot scope and dates remain unchanged.
+The two Key reference image is byte-preserved, redacted Ace Console screenshot from a pinned SunoDify commit; [_assets/tutorial/key-images-source.json](../_assets/tutorial/key-images-source.json) records provenance. The Open WebUI guides explicitly instruct an Open WebUI-specific name. Existing Open WebUI screenshot scope and dates remain unchanged.
 
 ## Open WebUI v0.12.0 current-source acceptance
 
