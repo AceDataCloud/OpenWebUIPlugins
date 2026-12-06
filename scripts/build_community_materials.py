@@ -110,9 +110,7 @@ Historical real v0.11.4 screenshot, first committed 2026-10-09. It shows manual 
 
 4. Use a name such as `Open WebUI {name}`. Set expiry, usage limits and Allowed APIs as appropriate, create, then copy from the application/credential list. Restricted keys need: {api_text}.
 
-![Create an optional dedicated credential](../../_assets/tutorial/create-api-key-en.png)
-
-These are redacted Ace Console reference screenshots reused byte-for-byte from [SunoDify](https://github.com/AceDataCloud/SunoDify/tree/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial), downloaded and reviewed 2026-10-18. The old example name says `Dify tutorial`; enter `Open WebUI {name}` instead. No real credential is visible. Copy only the token, without `Bearer ` or quotes. A `platform-...` management token is not the service key.
+This redacted Ace Console screenshot comes from [SunoDify](https://github.com/AceDataCloud/SunoDify/tree/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial), downloaded and reviewed 2026-10-18. No real credential is visible. Copy only the token, without `Bearer ` or quotes. A `platform-...` management token is not the service key.
 
 ## 3. Paste the personal Key in Open WebUI
 
@@ -180,9 +178,7 @@ An accepted task returns a task ID. A finished query returns `status: succeeded`
 
 4. 名称例如 `Open WebUI {name}`，按需设置有效期、用量和 Allowed APIs，创建后回列表复制。启用 API 限制时应包含：{api_text}。
 
-![创建可选的专用凭据](../../../_assets/tutorial/create-api-key-en.png)
-
-两张 Ace 控制台脱敏参考图原字节复用自 [SunoDify](https://github.com/AceDataCloud/SunoDify/tree/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial)，2026-10-18 下载复核；旧例名称为 `Dify tutorial`，此处改填 `Open WebUI {name}`。没有可见真实凭据。仅复制 Token 字符串，不带 `Bearer `、引号或遮挡字符；`platform-...` 管理 Token 不能代替服务 Key。
+这张 Ace 控制台脱敏参考图原字节复用自 [SunoDify](https://github.com/AceDataCloud/SunoDify/tree/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial)，2026-10-18 下载复核；没有可见真实凭据。仅复制 Token 字符串，不带 `Bearer `、引号或遮挡字符；`platform-...` 管理 Token 不能代替服务 Key。
 
 ## 3. 在 Open WebUI 粘贴个人 Key
 
