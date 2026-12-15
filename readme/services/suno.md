@@ -8,7 +8,7 @@ Generate Suno music or lyrics through Ace Data Cloud; retrieve the same music ta
 
 **Community publication is pending (2026-10-18). There is no verified Get/install post URL yet.** In the [official Community library](https://openwebui.com/search), manually search **Suno**, then check for **Suno by Ace Data Cloud**, the Ace Data Cloud author, and the reviewed source. A matching name alone does not establish ownership. The official account holder must check for an existing entry before publishing; this guide does not claim that search currently finds ours.
 
-After a verified post is linked here, use its **Get → your Open WebUI URL → Import** flow, review the code, and save. Functions go to Admin Panel; this service is a **Tool** and belongs in **Workspace → Tools**. Until Community publication, use the [first-party v0.1.1 GitHub release](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/tag/v0.1.1) for this service’s separate Python, import JSON or ZIP; see the [download/import instructions](../../docs/RELEASE.md). An administrator can also import the [tagged source file](https://github.com/AceDataCloud/OpenWebUIPlugins/blob/v0.1.1/tools/suno.py) using **Workspace → Tools → Create → Import From Link**. GitHub distribution is available independently of Community publication and is not evidence of Community search/Get. Save an existing file over its prior entry instead of creating a duplicate. Proposed Tool version: **0.1.1**.
+After a verified post is linked here, use its **Get → your Open WebUI URL → Import** flow, review the code, and save. Functions go to Admin Panel; this service is a **Tool** and belongs in **Workspace → Tools**. Until Community publication, use the [first-party v0.1.1 GitHub release](https://github.com/AceDataCloud/OpenWebUIPlugins/releases/tag/v0.1.1) for this service’s separate Python, import JSON or ZIP; see the [download/import instructions](../../docs/RELEASE.md). An administrator can also import the [tagged source file](https://github.com/AceDataCloud/OpenWebUIPlugins/blob/v0.1.1/tools/suno.py) using **Workspace → Tools → Create → Import From Link**. GitHub distribution is available independently of Community publication and is not evidence of Community search/Get. Save an existing file over its prior entry instead of creating a duplicate. Proposed Tool version: **0.1.2**.
 
 The administrator grants intended users **Read** access. Keep code creation/import permissions with trusted administrators. Source review is required because a Tool runs Python inside your server. Open WebUI installs this one file without another Ace Tool; its own `httpx` requirement must be available.
 
@@ -41,7 +41,7 @@ This historical v0.11.4 real screenshot uses Google Search to show the same Key 
 Check current pricing and balance before any generation. Enable only this Tool and turn on **Allow Billable Calls** only for the intended action. Do not send this prompt unless the charge is intended:
 
 ```text
-Use Suno by Ace Data Cloud generate_music exactly once with prompt A short gentle instrumental piano melody for a sunrise, no vocals; model chirp-v6; instrumental true. Report the task ID. Do not retry, generate again, or poll automatically.
+Use Suno by Ace Data Cloud generate_music exactly once with prompt A short gentle instrumental piano melody for a sunrise, no vocals; model chirp-v6.1; instrumental true. Report the task ID. Do not retry, generate again, or poll automatically.
 ```
 
 Record `task_id`, turn **Allow Billable Calls** off, and keep this Tool attached. Query the same ID later:
