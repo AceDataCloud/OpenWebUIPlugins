@@ -50,7 +50,7 @@ SERVICES = (
         Action("edit_image", "/openai/images/edits", "prompt: str, image_url: str, model: str = 'gpt-image-2', size: str = '1024x1024', quality: str = 'low'", "{'prompt': prompt, 'image': image_url, 'model': model, 'size': size, 'quality': quality, 'n': 1, 'response_format': 'url', 'async': True}", "Edit one GPT Image picture from a public HTTPS reference and prompt.", "if not prompt.strip() or not image_url.startswith('https://'): raise ValueError('Prompt and HTTPS image URL are required.')\n        self._require_gpt_image_model(model)"),
     )),
     Service("suno", "Suno", "/suno/tasks", (
-        Action("generate_music", "/suno/audios", "prompt: str, model: str = 'chirp-v6', instrumental: bool = True", "{'action': 'generate', 'prompt': prompt, 'model': model, 'custom': False, 'instrumental': instrumental, 'async': True}", "Generate a music track from a prompt.", "if not prompt.strip(): raise ValueError('Prompt is required.')"),
+        Action("generate_music", "/suno/audios", "prompt: str, model: str = 'chirp-v6', instrumental: bool = True", "{'action': 'generate', 'prompt': prompt, 'model': model, 'custom': False, 'instrumental': instrumental, 'async': True}", "Generate music with chirp-v6.1 or chirp-v6.1-wild. The default is chirp-v6.", "if not prompt.strip(): raise ValueError('Prompt is required.')"),
         Action("generate_lyrics", "/suno/lyrics", "prompt: str, model: str = 'default'", "{'prompt': prompt, 'model': model}", "Generate lyrics from a prompt.", "if not prompt.strip(): raise ValueError('Prompt is required.')", False),
     )),
     Service("seedance", "Seedance", "/seedance/tasks", (
@@ -346,7 +346,7 @@ def render_service(service: Service) -> str:
     ) if is_gpt_image else ""
     parts = [COMMON.format(title=service.title, description=description, tags=tags,
                            partial_result=partial_result, task_scope_guard=task_scope_guard,
-                           version="0.1.2" if is_gpt_image else "0.1.1").rstrip()]
+                           version="0.1.2" if service.slug in {"suno", "gpt_image"} else "0.1.1").rstrip()]
     if is_gpt_image:
         parts.append(GPT_IMAGE_SCOPE.rstrip())
     if service.task_path:

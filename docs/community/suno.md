@@ -1,6 +1,6 @@
 # Suno by Ace Data Cloud
 
-LOCAL PUBLICATION DRAFT — not yet posted. Version 0.1.1.
+LOCAL PUBLICATION DRAFT — not yet posted. Version 0.1.2.
 
 Generate Suno music or lyrics through Ace Data Cloud; retrieve the same music task for final audio.
 
@@ -11,7 +11,7 @@ Integration by Ace Data Cloud. Not an official plugin from the named model/servi
 - Suggested category, only if offered by the website: Music / Audio.
 - Author/publisher: **Ace Data Cloud**, using the existing Ace-controlled account. Publisher icon, only if the form offers it: [Ace mark](../../_assets/acedata-mark.png); not the named service creator's logo.
 - Official post/Get URL: **pending**. Do not substitute a repository or search URL for a verified listing.
-- Source: [tools/suno.py](https://github.com/AceDataCloud/OpenWebUIPlugins/blob/v0.1.1/tools/suno.py); SHA-256 `6ae3c10ca7e50ca62a36dae5c6a450944812cd68cc86e6e2d7642199e508c398`.
+- Source: [tools/suno.py](https://github.com/AceDataCloud/OpenWebUIPlugins/blob/v0.1.1/tools/suno.py); SHA-256 `06ab23749af8c43a44893be312fc27a65f1e9298c12d94f946066f2cd6aceee6`.
 - [English walkthrough](../../readme/services/suno.md) · [中文教程](../../readme/services/zh-Hans/suno.md). Convert these to absolute merged-source URLs in the website form.
 - [Get the correct Key](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) · [Check price/access](https://platform.acedata.cloud/models?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen).
 - Allowed APIs: `/suno/audios`, `/suno/lyrics`, `/suno/tasks`.

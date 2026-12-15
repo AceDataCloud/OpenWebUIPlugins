@@ -49,7 +49,7 @@ class ReleaseTests(unittest.TestCase):
     def test_priority_tool_archives_have_distinct_product_artwork(self):
         assets = module.build_assets("b" * 40)
         manifest = json.loads(assets["manifest.json"])
-        self.assertEqual(manifest["versions"]["tool_overrides"], {"gpt_image": "0.1.2"})
+        self.assertEqual(manifest["versions"]["tool_overrides"], {"gpt_image": "0.1.2", "suno": "0.1.2"})
         entries = {entry["service_id"]: entry for entry in manifest["entries"] if "product_artwork" in entry}
         self.assertEqual(set(entries), {
             "acemusic", "suno", "gpt_image", "google_search", "happy_horse",

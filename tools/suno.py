@@ -7,7 +7,7 @@ description: Generate Suno music or lyrics through Ace Data Cloud; retrieve the 
 tags: suno, music, lyrics, audio, ace-data-cloud
 required_open_webui_version: 0.11.4
 requirements: httpx
-version: 0.1.1
+version: 0.1.2
 licence: MIT
 """
 
@@ -151,7 +151,7 @@ class Tools:
 
 
     async def generate_music(self, prompt: str, model: str = 'chirp-v6', instrumental: bool = True, __user__: dict | None = None) -> dict:
-        """Generate a music track from a prompt. One invocation may be billable. Use retrieve_task with the returned task ID; never repeat this call to poll.
+        """Generate music with chirp-v6.1 or chirp-v6.1-wild. The default is chirp-v6. One invocation may be billable. Use retrieve_task with the returned task ID; never repeat this call to poll.
 
         :param prompt: Text instruction. One call may incur service charges.
         :param model: Public Ace Data Cloud model ID available to your key.

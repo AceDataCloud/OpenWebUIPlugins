@@ -18,7 +18,7 @@ from generate_service_tools import DISCOVERY, SERVICES
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = (
-    ("suno", "Suno", "Music / Audio", "生成音乐或歌词，通过同一任务号获取完成后的音频。", "suno music lyrics audio", "generate_music", "prompt A short gentle instrumental piano melody for a sunrise, no vocals; model chirp-v6; instrumental true"),
+    ("suno", "Suno", "Music / Audio", "生成音乐或歌词，通过同一任务号获取完成后的音频。", "suno music lyrics audio", "generate_music", "prompt A short gentle instrumental piano melody for a sunrise, no vocals; model chirp-v6.1; instrumental true"),
     ("seedance", "Seedance", "Video", "生成 Seedance 视频，通过同一任务号获取完成后的视频链接。", "seedance video text-to-video", "generate_video", "prompt A quiet mountain lake at sunrise; duration 4; resolution 480p; ratio 16:9"),
     ("happy_horse", "Happy Horse", "Video", "生成 Happy Horse（HappyHorse）视频，通过同一任务号查询完成结果。", "happyhorse happy horse video", "generate_video", "prompt A quiet mountain lake at sunrise; duration 3; resolution 720P; ratio 16:9"),
     ("gpt_image", "GPT Image", "Images", "生成或编辑 GPT Image 图片，通过同一任务号查询完成后的图片。", "gpt image gpt-image image editing", "generate_image", "prompt A single lime green origami boat on a cream background, no text; model gpt-image-2; size 1024x1024; quality low"),
